@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gen Z Slang, Decoded · Teacher Blessing (Mr Millennial Gen)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --board: #17201c;
+    --board-2: #1e2a25;
+    --chalk: #eef0e8;
+    --dust: #9aa79f;
+    --line: #2e3c35;
+    --hall: #f2c14e;
+    --hall-ink: #17201c;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--board);
+    color: var(--chalk);
+    font-family: var(--body);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  button, input { font: inherit; color: inherit; }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
+
+  .pass-section { padding: 64px 0 36px; }
+  .pass {
+    position: relative; display: grid; grid-template-columns: 1fr auto; gap: 24px;
+    background: var(--hall); color: var(--hall-ink);
+    border-radius: 14px; padding: 26px 28px;
+    animation: pass-in 520ms var(--ease-out) both;
+  }
+  .pass::before, .pass::after {
+    content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+    border-radius: 50%; background: var(--board);
+  }
+  .pass::before { left: -11px; }
+  .pass::after { right: -11px; }
+  .pass-label { font-family: var(--display); font-weight: 500; font-size: 0.9rem; opacity: 0.75; }
+  .pass h1 {
+    font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.8rem);
+    line-height: 1.05; letter-spacing: -0.02em; margin: 6px 0 10px;
+  }
+  .pass p { font-size: 1rem; max-width: 46ch; }
+  .pass-meta {
+    border-left: 2px dashed rgba(23, 32, 28, 0.35); padding-left: 22px;
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    font-family: var(--display); font-size: 0.95rem; min-width: 150px;
+  }
+  .pass-meta strong { font-weight: 700; font-size: 1.1rem; }
+
+  @keyframes pass-in {
+    from { opacity: 0; transform: translateY(14px) rotate(-0.6deg); }
+    to { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+
+  .intro { color: var(--dust); max-width: 56ch; padding-bottom: 28px; }
+
+  .controls {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(23, 32, 28, 0.94);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .search {
+    flex: 1 1 240px; min-width: 0; height: 44px; padding: 0 14px;
+    background: var(--board-2); border: 1px solid var(--line); border-radius: 10px;
+    outline: none; transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  }
+  .search::placeholder { color: var(--dust); }
+  .search:focus { border-color: var(--hall); box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.2); }
+
+  .seg { display: flex; gap: 4px; flex-wrap: wrap; }
+  .seg button {
+    height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid transparent;
+    background: transparent; color: var(--dust); cursor: pointer; font-size: 0.92rem;
+    transition: color 160ms ease, background-color 160ms ease, transform 160ms var(--ease-out);
+  }
+  .seg button:active { transform: scale(0.97); }
+  .seg button[aria-pressed="true"] { background: var(--chalk); color: var(--board); }
+  @media (hover: hover) and (pointer: fine) {
+    .seg button:not([aria-pressed="true"]):hover { color: var(--chalk); background: var(--board-2); }
+  }
+
+  .tool {
+    height: 34px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--board-2); color: var(--chalk); font-size: 0.92rem;
+    transition: transform 160ms var(--ease-out), border-color 160ms ease;
+  }
+  .tool:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .tool:hover { border-color: var(--hall); }
+  }
+
+  .count { color: var(--dust); font-size: 0.9rem; padding: 18px 0 6px; font-family: var(--display); }
+
+  .entries { list-style: none; border-top: 1px solid var(--line); }
+  .entry { border-bottom: 1px solid var(--line); }
+  .entry[hidden] { display: none; }
+  .entry-head {
+    width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px;
+    padding: 18px 4px; background: none; border: 0; text-align: left; cursor: pointer;
+    transition: padding 240ms var(--ease-out);
+  }
+  .entry-head:focus-visible { outline: 2px solid var(--hall); outline-offset: 2px; border-radius: 4px; }
+  .term {
+    font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em;
+    transition: color 160ms ease;
+  }
+  .pos { font-style: italic; color: var(--dust); font-size: 0.9rem; margin-left: 10px; }
+  .cat { font-family: var(--display); font-size: 0.85rem; color: var(--dust); white-space: nowrap; }
+  .toggle {
+    grid-column: 1 / -1; margin-top: -2px; color: var(--dust); font-size: 0.95rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .entry-head:hover .term { color: var(--hall); }
+  }
+  .entry-head[aria-expanded="true"] .term { color: var(--hall); }
+
+  .panel {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows 260ms var(--ease-out);
+  }
+  .panel.open { grid-template-rows: 1fr; }
+  .panel-inner { overflow: hidden; }
+  .panel-body { padding: 0 4px 20px; max-width: 60ch; }
+  .meaning { font-size: 1.08rem; }
+  .example { margin-top: 10px; color: var(--dust); font-style: italic; }
+
+  .empty { color: var(--dust); padding: 40px 0; display: none; }
+  .empty.show { display: block; }
+
+  footer { padding: 40px 0 60px; color: var(--dust); font-size: 0.9rem; }
+
+  @media (max-width: 620px) {
+    .pass { grid-template-columns: 1fr; padding: 22px; }
+    .pass-meta { border-left: 0; border-top: 2px dashed rgba(23,32,28,0.35); padding: 14px 0 0; min-width: 0; }
+    .pass::before, .pass::after { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pass { animation: none; }
+    .panel, .entry-head { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="pass-section wrap">
+  <div class="pass" role="banner">
+    <div>
+      <div class="pass-label">Hall pass</div>
+      <h1>Gen Z slang, decoded</h1>
+      <p>A plain-language reference for 100 words students use in class and in group chats. Open any entry to see what it means.</p>
+    </div>
+    <div class="pass-meta">
+      <span>Issued to</span>
+      <strong>Teacher Blessing</strong>
+      <span>aka Mr Millennial Gen</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="intro">Slang changes fast, so read these as a snapshot of 2025 and 2026, not a final word.</p>
+</div>
+
+<section class="controls">
+  <div class="wrap controls-row">
+    <input class="search" type="search" id="search" placeholder="Search a word or meaning" aria-label="Search slang">
+    <div class="seg" id="seg" role="group" aria-label="Filter by category"></div>
+    <button class="tool" id="randomBtn" type="button">Random</button>
+    <button class="tool" id="toggleAllBtn" type="button">Open all</button>
+  </div>
+</section>
+
+<main class="wrap">
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="entries" id="entries"></ul>
+  <p class="empty" id="empty">Nothing matches that. Try a shorter search.</p>
+</main>
+
+<footer class="wrap">
+  Made for Teacher Blessing, who keeps the class one step ahead.
+</footer>
+
+<script>
+  const WORDS = [
+    // Common
+    { term: "Rizz", pos: "n.", cat: "Common", meaning: "Charisma, especially in flirting.", example: "He has unreal rizz." },
+    { term: "No cap", pos: "phr.", cat: "Common", meaning: "No lie, for real.", example: "That test was hard, no cap." },
+    { term: "Cap", pos: "n.", cat: "Common", meaning: "A lie. \u201cThat's cap\u201d means it's false.", example: "Nah, that's cap." },
+    { term: "Fr", pos: "adv.", cat: "Common", meaning: "\u201cFor real.\u201d", example: "I'm done with homework, fr." },
+    { term: "Fr fr", pos: "adv.", cat: "Common", meaning: "An intensified \u201cfr.\u201d", example: "That movie was amazing, fr fr." },
+    { term: "Lowkey", pos: "adv.", cat: "Common", meaning: "Quietly, a little, or secretly.", example: "I lowkey love this song." },
+    { term: "Highkey", pos: "adv.", cat: "Common", meaning: "Openly, very much, or obviously.", example: "I highkey need a nap." },
+    { term: "Slay", pos: "v.", cat: "Common", meaning: "To do something extremely well.", example: "You slayed that presentation." },
+    { term: "Ate", pos: "v.", cat: "Common", meaning: "Did something really well, or \u201cate and left no crumbs.\u201d", example: "She ate that dance." },
+    { term: "It's giving", pos: "phr.", cat: "Common", meaning: "It has a certain vibe or energy.", example: "This café? It's giving cozy." },
+    { term: "Main character energy", pos: "n.", cat: "Common", meaning: "Acting like the star of your own story.", example: "She walked in with main character energy." },
+    { term: "Rent free", pos: "adj.", cat: "Common", meaning: "Something that keeps occupying your mind.", example: "That song lives rent free in my head." },
+    { term: "W / L", pos: "n.", cat: "Common", meaning: "A win / a loss.", example: "Passing that exam? Big W." },
+    { term: "IYKYK", pos: "phr.", cat: "Common", meaning: "\u201cIf you know, you know.\u201d", example: "Meet me at the spot, IYKYK." },
+    { term: "Bet", pos: "interj.", cat: "Common", meaning: "Okay, agreed, or \u201cyou've got it.\u201d", example: "Study session at 5? Bet." },
+    { term: "On god", pos: "phr.", cat: "Common", meaning: "\u201cI promise.\u201d", example: "I didn't touch it, on god." },
+    { term: "Deadass", pos: "adv.", cat: "Common", meaning: "Seriously or for real, with extra emphasis.", example: "Deadass, I finished early." },
+    { term: "Mid", pos: "adj.", cat: "Common", meaning: "Average, mediocre, or disappointing.", example: "The movie was kinda mid." },
+    { term: "Bussin", pos: "adj.", cat: "Common", meaning: "Really good, especially food.", example: "This pizza is bussin." },
+    { term: "Sus", pos: "adj.", cat: "Common", meaning: "Suspicious or shady.", example: "Why is he hiding his phone? Sus." },
+    { term: "Lit", pos: "adj.", cat: "Common", meaning: "Exciting, fun, or great.", example: "The party was lit." },
+    { term: "Goated", pos: "adj.", cat: "Common", meaning: "The greatest of all time.", example: "She's goated at chemistry." },
+    { term: "Understood the assignment", pos: "phr.", cat: "Common", meaning: "Did exactly what was needed, and then some.", example: "That outfit? She understood the assignment." },
+    { term: "Hits different", pos: "phr.", cat: "Common", meaning: "Appeals to you in a unique way, or is better than usual.", example: "Cold pizza at 2 a.m. hits different." },
+    { term: "Sending me", pos: "phr.", cat: "Common", meaning: "Cracking you up completely.", example: "The teacher's face when he dropped the chalk. Sending me." },
+    { term: "Touch grass", pos: "phr.", cat: "Common", meaning: "Log off and go outside.", example: "You've been online all day. Touch grass." },
+    { term: "Brain rot", pos: "n.", cat: "Common", meaning: "Mindless online content, and the dulled attention it causes.", example: "Three hours of short videos. Brain rot." },
+    { term: "Doomscrolling", pos: "n.", cat: "Common", meaning: "Endlessly scrolling through bad news.", example: "I was doomscrolling until midnight." },
+    { term: "Rage bait", pos: "n.", cat: "Common", meaning: "Content designed to make people angry so they engage.", example: "That post was pure rage bait." },
+    { term: "Hot take", pos: "n.", cat: "Common", meaning: "A bold or controversial opinion.", example: "Here's a hot take: homework should be optional." },
+    { term: "Ratio", pos: "v.", cat: "Common", meaning: "When replies get more likes than the original post.", example: "He got ratioed for that tweet." },
+    { term: "Yeet", pos: "v.", cat: "Common", meaning: "To throw something with force.", example: "He yeeted the ball across the field." },
+    { term: "Shook", pos: "adj.", cat: "Common", meaning: "Shocked or stunned.", example: "I'm still shook from that twist." },
+    { term: "Tea", pos: "n.", cat: "Common", meaning: "Gossip. \u201cSpill the tea\u201d means share it.", example: "Spill the tea, what happened?" },
+    { term: "Receipts", pos: "n.", cat: "Common", meaning: "Proof.", example: "Here are the receipts." },
+    { term: "Extra", pos: "adj.", cat: "Common", meaning: "Over the top, or dramatic.", example: "Bringing a cake to a study group? Extra." },
+    { term: "Gatekeep", pos: "v.", cat: "Common", meaning: "Keep something to yourself as if it's exclusive.", example: "Don't gatekeep the good playlist." },
+    { term: "Gaslight", pos: "v.", cat: "Common", meaning: "Make someone doubt what they saw or felt.", example: "He kept saying it never happened. Gaslighting." },
+    { term: "Ghosting", pos: "n.", cat: "Common", meaning: "Suddenly cutting off all contact with someone.", example: "He ghosted me after one date." },
+
+    // Social
+    { term: "Situationship", pos: "n.", cat: "Social", meaning: "A relationship that's undefined and not official.", example: "We're not dating, it's a situationship." },
+    { term: "Red flag", pos: "n.", cat: "Social", meaning: "A warning sign about a person.", example: "He insults waiters. Red flag." },
+    { term: "Green flag", pos: "n.", cat: "Social", meaning: "A sign that someone is a good match.", example: "She texts back and remembers details. Green flag." },
+    { term: "Ick", pos: "n.", cat: "Social", meaning: "A sudden turn-off.", example: "He chews with his mouth open. Ick." },
+    { term: "Simp", pos: "n.", cat: "Social", meaning: "Someone who gives too much effort to win a crush's attention.", example: "He buys her lunch every day. Total simp." },
+    { term: "Stan", pos: "v.", cat: "Social", meaning: "To be an extremely devoted fan of someone or something.", example: "I stan that band." },
+    { term: "Vibe check", pos: "n.", cat: "Social", meaning: "A quick read on someone's mood or energy.", example: "Vibe check: is she okay?" },
+    { term: "Oomf", pos: "n.", cat: "Social", meaning: "Someone you know online, short for \u201cone of my followers.\u201d", example: "Oomf posted the same meme." },
+    { term: "Pick me", pos: "adj.", cat: "Social", meaning: "Someone who seeks approval by acting different from everyone else, often by putting others down. Also used for \u201cpick-me boy.\u201d", example: "She keeps saying she's not like other girls. Pick me." },
+    { term: "Gen Z stare", pos: "n.", cat: "Social", meaning: "An unblinking, blank expression.", example: "He gave me the Gen Z stare." },
+    { term: "Girl dinner", pos: "n.", cat: "Social", meaning: "A meal made of small snacks instead of a full plate.", example: "Crackers, cheese, and grapes. Girl dinner." },
+    { term: "Salty", pos: "adj.", cat: "Social", meaning: "Bitter, resentful, or irritated.", example: "Why are you so salty about the quiz?" },
+    { term: "Butthurt", pos: "adj.", cat: "Social", meaning: "Upset in a way that seems over the top.", example: "He's butthurt over a game." },
+    { term: "Cringe", pos: "adj.", cat: "Social", meaning: "Embarrassing to watch.", example: "That dance was cringe." },
+    { term: "Bestie", pos: "n.", cat: "Social", meaning: "Best friend.", example: "Hey bestie, save me a seat." },
+
+    // Style
+    { term: "Glow up", pos: "n.", cat: "Style", meaning: "A big positive change in how someone looks or carries themselves.", example: "She had a major glow up over the summer." },
+    { term: "Drip", pos: "n.", cat: "Style", meaning: "Stylish clothes or a stylish look.", example: "That jacket has serious drip." },
+    { term: "Fit", pos: "n.", cat: "Style", meaning: "An outfit. A \u201cfit check\u201d means showing one off.", example: "Fit check before school." },
+    { term: "Snatched", pos: "adj.", cat: "Style", meaning: "Looking sharp or perfectly styled.", example: "Your haircut is snatched." },
+    { term: "Boujee", pos: "adj.", cat: "Style", meaning: "Fancy or luxurious, sometimes showy.", example: "Iced coffee with oat milk? Boujee." },
+    { term: "Sheesh", pos: "interj.", cat: "Style", meaning: "An expression of admiration or amazement.", example: "Sheesh, that dunk." },
+    { term: "Bop", pos: "n.", cat: "Style", meaning: "A catchy, good song.", example: "This song is a bop." },
+    { term: "Based", pos: "adj.", cat: "Style", meaning: "Admirable for being unapologetically yourself.", example: "He wore the same hoodie all week. Based." },
+    { term: "Clean girl aesthetic", pos: "n.", cat: "Style", meaning: "A minimal, polished, put-together look.", example: "Slicked-back hair and gold hoops. Clean girl aesthetic." },
+    { term: "Looksmaxxing", pos: "v.", cat: "Style", meaning: "Trying to improve your looks with routines or products.", example: "He started looksmaxxing with a skincare routine." },
+    { term: "Mog", pos: "v.", cat: "Style", meaning: "To outshine someone in looks.", example: "She mogged everyone at the dance." },
+    { term: "Try-hard", pos: "adj.", cat: "Style", meaning: "Someone who makes it too obvious they're working to seem cool, popular, or impressive.", example: "He wore a blazer to the bake sale. Try-hard." },
+    { term: "Beige flag", pos: "n.", cat: "Style", meaning: "A boring or unexciting trait. A milder red flag.", example: "He only talks about spreadsheets. Beige flag." },
+    { term: "Canon event", pos: "n.", cat: "Style", meaning: "A life moment that becomes a permanent part of your story.", example: "Our graduation trip was a canon event." },
+    { term: "Aura farming", pos: "v.", cat: "Style", meaning: "Trying to look effortlessly cool, or having a strong presence.", example: "He's aura farming in the hallway." },
+    { term: "Delulu", pos: "adj.", cat: "Style", meaning: "Delusional, usually playfully. \u201cDelulu is the solulu\u201d means believing in yourself anyway.", example: "I'm delulu, I'll get that scholarship." },
+
+    // Gen Alpha
+    { term: "Mewing", pos: "v.", cat: "Gen Alpha", meaning: "Pressing the tongue to the roof of the mouth, supposedly to shape the jaw.", example: "He's mewing in every photo." },
+    { term: "Gyatt", pos: "interj.", cat: "Gen Alpha", meaning: "An exclamation about someone's appearance, often their curves. Mostly a meme; use with care.", example: "Gyatt!" },
+    { term: "Skibidi", pos: "adj.", cat: "Gen Alpha", meaning: "A nonsense word from a viral meme, used for anything weird or chaotic.", example: "That was a skibidi moment." },
+    { term: "6-7", pos: "n.", cat: "Gen Alpha", meaning: "A meme with no coherent meaning, used as a shrug or an inside joke.", example: "Why are you yelling 6-7?" },
+    { term: "Ohio", pos: "adj.", cat: "Gen Alpha", meaning: "Weird, awkward, or absurd.", example: "That was so Ohio." },
+    { term: "Sigma", pos: "adj.", cat: "Gen Alpha", meaning: "Independent, dominant, and self-sufficient. Used as praise.", example: "He doesn't care what anyone thinks. Sigma." },
+    { term: "Clanker", pos: "n.", cat: "Gen Alpha", meaning: "An insult for AI, robots, or similar technology.", example: "The self-checkout is a clanker." },
+    { term: "Crash out", pos: "v.", cat: "Gen Alpha", meaning: "To lose control emotionally, often dramatically.", example: "He crashed out after the game." },
+    { term: "Fanum tax", pos: "n.", cat: "Gen Alpha", meaning: "Taking a bit of someone else's food.", example: "Fanum tax! I'm taking one fry." },
+    { term: "Unc", pos: "n.", cat: "Gen Alpha", meaning: "An uncle or older man, or any adult who seems out of touch.", example: "Dad doesn't get it. Such an unc." },
+    { term: "Mlem", pos: "interj.", cat: "Gen Alpha", meaning: "A playful sound for an animal sticking its tongue out.", example: "Mlem, look at that cat." },
+    { term: "Bruzz", pos: "n.", cat: "Gen Alpha", meaning: "Bros or brothers.", example: "Where you at, bruzz?" },
+
+    // Internet
+    { term: "Broligarchy", pos: "n.", cat: "Internet", meaning: "An oligarchy of tech bros.", example: "The whole startup scene is a broligarchy." },
+    { term: "Glazing", pos: "n.", cat: "Internet", meaning: "Excessive flattery.", example: "Stop glazing the teacher." },
+    { term: "Larping", pos: "v.", cat: "Internet", meaning: "Pretending to be something you're not, or acting out a role.", example: "He's larping as an expert." },
+    { term: "Side quest", pos: "n.", cat: "Internet", meaning: "A distraction from what you're supposed to be doing.", example: "Homework is the main quest. Reddit is a side quest." },
+    { term: "Slop", pos: "n.", cat: "Internet", meaning: "Low-effort, mass-produced content, often AI-made.", example: "My feed is full of slop today." },
+
+    // Texting shorthand
+    { term: "Ngl", pos: "phr.", cat: "Texting", meaning: "\u201cNot gonna lie.\u201d", example: "Ngl, that was good." },
+    { term: "Tbh", pos: "phr.", cat: "Texting", meaning: "\u201cTo be honest.\u201d", example: "Tbh, I liked it more than the book." },
+    { term: "Bffr", pos: "phr.", cat: "Texting", meaning: "\u201cBe for real.\u201d", example: "Bffr, are you coming tonight?" },
+    { term: "Imo", pos: "phr.", cat: "Texting", meaning: "\u201cIn my opinion.\u201d", example: "Imo, the ending was weak." },
+    { term: "Smh", pos: "phr.", cat: "Texting", meaning: "\u201cShaking my head.\u201d Shows disappointment or disbelief.", example: "He forgot his homework again. Smh." },
+    { term: "Finna", pos: "adv.", cat: "Texting", meaning: "\u201cFixing to,\u201d meaning about to do something.", example: "I'm finna eat." },
+    { term: "Slaps", pos: "adj.", cat: "Texting", meaning: "Really good, usually about music.", example: "This album slaps." },
+    { term: "Periodt", pos: "interj.", cat: "Texting", meaning: "Ends the discussion, like \u201cperiod\u201d with extra emphasis.", example: "She's the best teacher, periodt." },
+    { term: "I'm dead", pos: "phr.", cat: "Texting", meaning: "\u201cI'm laughing so hard I can't handle it.\u201d", example: "That meme? I'm dead." },
+    { term: "Bruh", pos: "interj.", cat: "Texting", meaning: "An exclamation of disbelief or annoyance.", example: "Bruh, the quiz was today?" },
+    { term: "Vibe", pos: "n.", cat: "Texting", meaning: "The feeling of an atmosphere or situation.", example: "The café has a good vibe." },
+
+    // Retiring
+    { term: "Cheugy", pos: "adj.", cat: "Retiring", meaning: "Outdated or try-hard. It now reads as more millennial than Gen Z.", example: "Those jeans are cheugy." },
+    { term: "Girlboss", pos: "n.", cat: "Retiring", meaning: "An outdated term for a career-focused woman who leads others.", example: "That's such a girlboss phrase." }
+  ];
+
+  const CATS = ["All", "Common", "Social", "Style", "Gen Alpha", "Internet", "Texting", "Retiring"];
+  let activeCat = "All";
+  let uid = 0;
+
+  const listEl = document.getElementById("entries");
+  const segEl = document.getElementById("seg");
+  const searchEl = document.getElementById("search");
+  const countEl = document.getElementById("count");
+  const emptyEl = document.getElementById("empty");
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function setOpen(head, panel, open) {
+    panel.classList.toggle("open", open);
+    head.setAttribute("aria-expanded", String(open));
+    head.querySelector(".toggle").textContent = open ? "Hide meaning" : "Tap for meaning";
+  }
+
+  function buildEntries() {
+    const frag = document.createDocumentFragment();
+    WORDS.forEach(w => {
+      const id = "entry-" + (uid++);
+      const li = document.createElement("li");
+      li.className = "entry";
+      li.dataset.cat = w.cat;
+      li.dataset.text = (w.term + " " + w.meaning).toLowerCase();
+      li.innerHTML = `
+        <button class="entry-head" type="button" aria-expanded="false" aria-controls="${id}">
+          <span>
+            <span class="term">${esc(w.term)}</span><span class="pos">${esc(w.pos)}</span>
+          </span>
+          <span class="cat">${esc(w.cat)}</span>
+          <span class="toggle">Tap for meaning</span>
+        </button>
+        <div class="panel" id="${id}">
+          <div class="panel-inner">
+            <div class="panel-body">
+              <p class="meaning">${esc(w.meaning)}</p>
+              ${w.example ? `<p class="example">\u201c${esc(w.example)}\u201d</p>` : ""}
+            </div>
+          </div>
+        </div>`;
+      const head = li.querySelector(".entry-head");
+      const panel = li.querySelector(".panel");
+      head.addEventListener("click", () => setOpen(head, panel, !panel.classList.contains("open")));
+      frag.appendChild(li);
+    });
+    listEl.appendChild(frag);
+  }
+
+  function buildSeg() {
+    segEl.innerHTML = "";
+    CATS.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = c;
+      b.setAttribute("aria-pressed", String(c === activeCat));
+      b.addEventListener("click", () => { activeCat = c; buildSeg(); applyFilters(); });
+      segEl.appendChild(b);
+    });
+  }
+
+  function applyFilters() {
+    const q = searchEl.value.trim().toLowerCase();
+    let visible = 0;
+    listEl.querySelectorAll(".entry").forEach(li => {
+      const show = (activeCat === "All" || li.dataset.cat === activeCat) && (!q || li.dataset.text.includes(q));
+      li.hidden = !show;
+      if (show) visible++;
+    });
+    countEl.textContent = `${visible} of ${WORDS.length} words`;
+    emptyEl.classList.toggle("show", visible === 0);
+  }
+
+  document.getElementById("randomBtn").addEventListener("click", () => {
+    const items = [...listEl.querySelectorAll(".entry:not([hidden])")];
+    if (!items.length) return;
+    const pick = items[Math.floor(Math.random() * items.length)];
+    const head = pick.querySelector(".entry-head");
+    setOpen(head, pick.querySelector(".panel"), true);
+    head.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("toggleAllBtn").addEventListener("click", e => {
+    const items = [...listEl.querySelectorAll(".entry:not([hidden])")];
+    const openAll = items.some(li => !li.querySelector(".panel").classList.contains("open"));
+    items.forEach(li => setOpen(li.querySelector(".entry-head"), li.querySelector(".panel"), openAll));
+    e.currentTarget.textContent = openAll ? "Close all" : "Open all";
+  });
+
+  searchEl.addEventListener("input", applyFilters);
+
+  buildEntries();
+  buildSeg();
+  applyFilters();
+</script>
+</body>
+</html>
